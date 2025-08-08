@@ -1,41 +1,30 @@
-import 'dart:io';
+import "dart:io";
+
+double numInput(){
+  print("Enter the number: ");
+  double myNumber = double.parse(stdin.readLineSync()!);
+  return myNumber;
+}
+
+String operandChoice(){
+  print("Enter the operand e.g '+', '-', '/', '*'");
+  String operandInput = stdin.readLineSync()!;
+  return operandInput;
+}
 
 void main() {
-  print('Simple addtion tekonologia calculatur');
-  stdout.write('Please enter the first number: ');
-  double? num1 = double.tryParse(stdin.readLineSync() ?? '');
-  stdout.write('Please enter the second number: ');
-  double? num2 = double.tryParse(stdin.readLineSync() ?? '');
-  if (num1 == null || num2 == null) {
-    print('Invalid input. Please enter valid numbers.');
-    return;
+  double num1 = numInput();
+  double num2 = numInput();
+  String choice = operandChoice();
+  double answer = 0.0;
+
+
+  if (choice == '+') {
+    answer = num1 + num2;
+  } else if (choice == '-') {
+    answer = num1 - num2;
+  }else{
+    print('Invalid input, please review');
   }
-  stdout.write('Please enter an operator (+, -, *, /): ');
-  String? operator = stdin.readLineSync();
-  double? result;
-  
-  switch (operator) {
-    case '+':
-      result = num1 + num2;
-      break;
-    case '-':
-      result = num1 - num2;
-      break;
-    case '*':
-      result = num1 * num2;
-      break;
-    case '/':
-      if (num2 == 0) {
-        print("Error: Cannot divide by zero.");
-        return;
-      }
-      result = num1 / num2;
-      break;
-    default:
-      print('Invalid operator. Please use +, -, *, or /.');
-      return;
-  }
-  if (result != ' ') {
-    print('The result of the operation is: ${result.toStringAsFixed(2)}');
-  }
+  print("${num1} ${choice} ${num2} = ${answer}");
 }
